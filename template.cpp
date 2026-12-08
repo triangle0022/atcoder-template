@@ -1,3 +1,4 @@
+//https://github.com/triangle0022/atcoder-template
 #include <bits/stdc++.h>
 #include <atcoder/all>
 typedef long long ll;
@@ -6,11 +7,95 @@ typedef unsigned long long ull;
 using namespace std;
 using namespace atcoder;
 typedef pair<ll,ll> pll;
+using mint = modint998244353;
 ll p = 998244353;
 ll INF = 2000000000000000010;
+vector<ll> di = {0,-1,0,1};
+vector<ll> dj = {1,0,-1,0};
+vector<ll> di8 = {0,-1,-1,-1,0,1,1,1};
+vector<ll> dj8 = {1,1,0,-1,-1,-1,0,1};
+
+#pragma region TEMPLATE
+
+#define all(a) (a).begin(), (a).end()
+
+bool in(ll i,ll mx){
+  return (0 <= i && i < mx);
+}
+bool in(ll i,ll j,ll H,ll W){
+  return in(i,H)&&in(j,W);
+}
+
+ll ceil(ll a,ll b){
+  assert(b > 0);
+  return a/b + (a%b > 0);
+}
+
+ll floor(ll a,ll b){
+  assert(b > 0);
+  return a/b - (a%b < 0);
+}
+
+ostream& operator<<(ostream& os, const mint& a){
+    return os << a.val();
+}
+
+istream& operator>>(istream& is, mint& a){
+    ll x;
+    is >> x;
+    a = x;
+    return is;
+}
 
 template<class T> bool chmax(T &a, const T &b) { if (a < b) { a = b; return 1; } return 0; }
 template<class T> bool chmin(T &a, const T &b) { if (b < a) { a = b; return 1; } return 0; }
+
+template<class T>
+void sort_unique(vector<T>& a){
+    sort(a.begin(), a.end());
+    a.erase(unique(a.begin(), a.end()), a.end());
+}
+
+template<class T>
+vector<ll> compress(const vector<T>& a){
+    vector<T> b = a;
+    sort_unique(b);
+
+    vector<ll> ret;
+    ret.reserve(a.size());
+
+    for(auto& x : a){
+        ret.push_back(
+            lower_bound(b.begin(), b.end(), x) - b.begin()
+        );
+    }
+    return ret;
+}
+
+template<class T>
+void print(const vector<T>& a){
+    for(ll i = 0; i < (ll)a.size(); i++){
+        if(i) cout << " ";
+        cout << a[i];
+    }
+    cout << "\n";
+}
+
+template<class T>
+istream& operator>>(istream& is, vector<T>& a){
+    for(auto& x : a) is >> x;
+    return is;
+}
+
+template<class T>
+void sort(T& a){
+    std::sort(a.begin(), a.end());
+}
+template<class T, class F>
+void sort(T& a, F f){
+    std::sort(a.begin(), a.end(), f);
+}
+
 
 void yn(bool a){
   if(a){
@@ -38,25 +123,32 @@ ll mex(const vector<ll>& a){
 }
 
 void init() {
-    std::cout << std::fixed << std::setprecision(10);
+  ios::sync_with_stdio(false);
+  cin.tie(nullptr);
+  std::cout << std::fixed << std::setprecision(10);
 }
 
 
-vector<vector<ll>> vec_seki(const vector<vector<ll>>& a,const vector<vector<ll>>& b,ll p){
-  if(a.size() == 0){
-    return {};
-  }
-  assert(a[0].size() == b.size());
-  assert(p != 0);
-  vector<vector<ll>> ans(a.size(),vector<ll>(b[0].size(),0));
-  for(ll i = 0;i<(ll)a.size();i++){
-    for(ll k = 0;k<(ll)a[0].size();k++){
-      for(ll j = 0;j<(ll)b[0].size();j++){
-        ans[i][j] = (ans[i][j]+a[i][k] * b[k][j])%p;
-      }
+template<class T>
+vector<vector<T>> vec_seki(
+    const vector<vector<T>>& a,
+    const vector<vector<T>>& b
+){
+    assert(!a.empty() && !b.empty());
+    assert(a[0].size() == b.size());
+
+    vector<vector<T>> ans(
+        a.size(), vector<T>(b[0].size(), 0)
+    );
+
+    for(ll i = 0; i < (ll)a.size(); i++){
+        for(ll k = 0; k < (ll)b.size(); k++){
+            for(ll j = 0; j < (ll)b[0].size(); j++){
+                ans[i][j] += a[i][k] * b[k][j];
+            }
+        }
     }
-  }
-  return ans;
+    return ans;
 }
 
 
@@ -109,15 +201,13 @@ string lltobin(const ll N){
     return S;
 }
 
+#pragma endregion
 
 int main() {
   init();
 
   ll N;
   cin >> N;
-
-  
-
 
   
   // ここにプログラムを追記
