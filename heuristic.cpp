@@ -250,12 +250,52 @@ double temperature(double T0, double T1, double progress) {
 
 #pragma endregion
 
+
+/*
+========== HEURISTIC TEMPLATE ==========
+
+Timer timer;
+  timer.elapsed() : 経過時間（秒）
+
+Random rnd;
+  rnd(n)     : [0,n) の整数乱数
+  rnd(l,r)   : [l,r] の整数乱数
+  rnd.real() : [0,1) の実数乱数
+  Random rnd(seed) : シード指定（default:42）
+
+accept(diff,temp,rnd)
+  diff = 変更後スコア - 変更前スコア
+  スコア最大化を想定
+  temp = 0 : 山登り
+  temp > 0 : 焼きなまし
+
+temperature(T0,T1,progress)
+  T0 : 初期温度
+  T1 : 終了温度
+  progress : 経過時間の割合 [0,1]
+  指数冷却によって温度を計算
+
+========== 注意事項 ==========
+
+・時間制限には余裕を持たせる
+・差分計算はassertで検証する
+・棄却時は状態を完全に復元する
+・現在解と最良解を別々に管理する
+・最後に出力するのは最良解
+・温度はスコアの変化量に合わせる
+・温度更新は256試行に1回程度でもよい
+  （1試行が重い場合は更新間隔を短くする）
+
+========================================
+*/
+
 int main() {
   Timer timer;
   init();
   Random rnd;
 
   ll N;
+  cin >> N;
 
   // ここにプログラムを追記
 }
